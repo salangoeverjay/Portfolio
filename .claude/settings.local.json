@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(sed -i 's/Github/GitBranch/g' src/components/Navbar.tsx)",
+      "Bash(rm -rf node_modules/.vite)",
+      "Bash(ffmpeg -version)",
+      "Bash(where ffmpeg *)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const f = require\\('@ffmpeg-installer/ffmpeg'\\); console.log\\(f.path\\);\")",
+      "Bash(node -e \"const p = require\\('ffmpeg-static'\\); console.log\\(p\\);\")",
+      "Bash(\"node_modules\\\\ffmpeg-static\\\\ffmpeg.exe\" -i \"public/removed background.mp4\" -c:v libx264 -preset fast -crf 22 -pix_fmt yuv420p -movflags +faststart -an \"public/hero-portrait.mp4\" -y)"
+    ]
+  }
+}
