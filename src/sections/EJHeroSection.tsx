@@ -103,7 +103,7 @@ export default function EJHeroSection() {
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="flex-shrink-0"
+            className="flex-shrink-0 lg:mx-auto"
           >
             <div className="relative">
               {/* Rotating ring */}
