@@ -27,6 +27,17 @@ const SKILL_GROUPS = [
     skills: ['Git & GitHub', 'XAMPP', 'Figma', 'QGIS', 'Laragon'],
     desc: 'Comfortable with version control, local development environments, UI design tools, and geospatial analysis platforms.',
   },
+  {
+    num: '05',
+    name: 'Creative',
+    skills: ['Photography'],
+    desc: 'Capturing moments through the lens — composition, lighting, and visual storytelling alongside my development work.',
+  },
+];
+
+const PHOTOS = [
+  { src: '/projects/Photo 1.jpg', label: 'Photo 1' },
+  { src: '/projects/Photo 2.jpg', label: 'Photo 2' },
 ];
 
 const LEVELS: Record<string, number> = {
@@ -34,6 +45,7 @@ const LEVELS: Record<string, number> = {
   Laravel: 85, Flutter: 70, 'Tailwind CSS': 92, Bootstrap: 88,
   MySQL: 88, Firebase: 75, PostgreSQL: 72,
   'Git & GitHub': 88, XAMPP: 83, Figma: 75, QGIS: 65, Laragon: 82,
+  Photography: 80,
 };
 
 function SkillPill({ label, inView, delay }: { label: string; inView: boolean; delay: number }) {
@@ -98,6 +110,20 @@ function SkillItem({ group, i }: { group: typeof SKILL_GROUPS[0]; i: number }) {
               <SkillPill key={s} label={s} inView={inView} delay={0.2 + si * 0.07} />
             ))}
           </div>
+          {group.name === 'Creative' && (
+            <div className="flex gap-3 sm:gap-4 mt-5 max-w-lg">
+              {PHOTOS.map((photo) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.label}
+                  className="w-1/2 h-[140px] sm:h-[180px] object-cover rounded-2xl"
+                  style={{ border: '1px solid rgba(12,12,12,0.12)' }}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </FadeIn>

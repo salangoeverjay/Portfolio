@@ -1,45 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 
-const SKILLS_ROW1 = [
-  'PHP', 'JavaScript', 'Python', 'SQL', 'Java', 'Dart',
-  'Laravel', 'Flutter', 'Tailwind CSS', 'Bootstrap', 'React',
+const PROJECTS_ROW1 = [
+  { src: '/projects/Coffee Shop.jpg', label: 'Coffee Shop' },
+  { src: '/projects/Keto hotel.jpg', label: 'Keto Hotel' },
+  { src: '/projects/Kabayan Sync app.jpg', label: 'Kabayan Sync App' },
+  { src: '/projects/StyleSync.jpg', label: 'StyleSync' },
 ];
-const SKILLS_ROW2 = [
-  'MySQL', 'Firebase', 'PostgreSQL', 'Git & GitHub',
-  'XAMPP', 'Figma', 'QGIS', 'Laragon', 'REST APIs', 'Node.js',
-];
-
-const COLORS_R1 = [
-  '#4F8EF7','#F7DF1E','#3572A5','#e38c00','#B07219','#00B4AB',
-  '#FF2D20','#0175C2','#38BDF8','#7952B3','#61DAFB',
-];
-const COLORS_R2 = [
-  '#00758F','#FFCA28','#336791','#F05033',
-  '#FF6600','#A259FF','#527614','#4CAF50','#6D28D9','#68A063',
+const PROJECTS_ROW2 = [
+  { src: '/projects/KabayanSync promotional website.jpg', label: 'KabayanSync Website' },
+  { src: '/projects/TerraSpec.jpg', label: 'TerraSpec' },
+  { src: '/projects/Heartfelt.jpg', label: 'Heartfelt' },
+  { src: '/projects/CleanUpDrive.jpg', label: 'CleanUpDrive' },
+  { src: '/projects/First Logo Animation.gif', label: 'Logo Animation' },
 ];
 
 const triple = <T,>(arr: T[]) => [...arr, ...arr, ...arr];
 
-function SkillTile({ label, color }: { label: string; color: string }) {
+function ProjectTile({ src, label }: { src: string; label: string }) {
   return (
     <div
-      className="flex-shrink-0 flex items-center gap-3 px-6 py-4 rounded-2xl"
-      style={{
-        background: 'rgba(255,255,255,0.04)',
-        border: `1px solid ${color}40`,
-        minWidth: 'max-content',
-      }}
+      className="flex-shrink-0 w-[280px] sm:w-[340px] md:w-[400px] rounded-2xl overflow-hidden"
+      style={{ border: '1px solid rgba(255,255,255,0.08)' }}
     >
-      <span
-        className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-        style={{ background: color, boxShadow: `0 0 8px ${color}` }}
+      <img
+        src={src}
+        alt={label}
+        className="w-full h-[160px] sm:h-[200px] md:h-[240px] object-cover"
+        loading="lazy"
       />
-      <span
-        className="font-semibold uppercase tracking-widest text-[#D7E2EA]"
-        style={{ fontSize: 'clamp(0.75rem, 1.3vw, 1rem)' }}
-      >
+      <p className="px-4 py-3 text-[#D7E2EA] font-semibold uppercase tracking-widest text-xs sm:text-sm bg-white/[0.04]">
         {label}
-      </span>
+      </p>
     </div>
   );
 }
@@ -68,7 +59,7 @@ export default function MarqueeSection() {
     >
       {/* Label */}
       <p className="text-center text-[#D7E2EA] opacity-30 uppercase tracking-[0.4em] text-xs font-medium mb-8">
-        Technologies &amp; Tools
+        Projects
       </p>
 
       <div className="flex flex-col gap-4">
@@ -77,8 +68,8 @@ export default function MarqueeSection() {
           className="flex gap-4"
           style={{ transform: `translateX(${offset - 300}px)`, willChange: 'transform' }}
         >
-          {triple(SKILLS_ROW1).map((skill, i) => (
-            <SkillTile key={i} label={skill} color={COLORS_R1[i % COLORS_R1.length]} />
+          {triple(PROJECTS_ROW1).map((project, i) => (
+            <ProjectTile key={i} src={project.src} label={project.label} />
           ))}
         </div>
 
@@ -87,8 +78,8 @@ export default function MarqueeSection() {
           className="flex gap-4"
           style={{ transform: `translateX(${-(offset - 300)}px)`, willChange: 'transform' }}
         >
-          {triple(SKILLS_ROW2).map((skill, i) => (
-            <SkillTile key={i} label={skill} color={COLORS_R2[i % COLORS_R2.length]} />
+          {triple(PROJECTS_ROW2).map((project, i) => (
+            <ProjectTile key={i} src={project.src} label={project.label} />
           ))}
         </div>
       </div>

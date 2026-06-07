@@ -9,6 +9,7 @@ const CERTS = [
     org: 'Cisco / DNSC',
     year: '2024',
     file: '/cert-ccna.pdf',
+    image: '/certificates/ccna.jpg',
     color: '#58A6FF',
   },
   {
@@ -16,7 +17,24 @@ const CERTS = [
     org: 'DNSC',
     year: '2024',
     file: '/cert-2.pdf',
+    image: '/certificates/professional.jpg',
     color: '#8B5CF6',
+  },
+  {
+    title: 'Java Programming Certificate',
+    org: 'Sololearn',
+    year: '2024',
+    file: '/certificates/java_cropped.jpg',
+    image: '/certificates/java_cropped.jpg',
+    color: '#F87171',
+  },
+  {
+    title: 'Sololearn Certificate',
+    org: 'Sololearn',
+    year: '2024',
+    file: '/certificates/sololearn.png',
+    image: '/certificates/sololearn.png',
+    color: '#34D399',
   },
 ];
 
@@ -47,7 +65,7 @@ export default function CertificatesSection() {
         </p>
       </FadeIn>
 
-      <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
         {CERTS.map((cert, i) => (
           <FadeIn key={i} delay={i * 0.15} y={30}>
             <motion.div
@@ -62,13 +80,30 @@ export default function CertificatesSection() {
 
               {/* Cert preview area */}
               <div
-                className="h-40 sm:h-48 flex items-center justify-center"
+                className="relative h-40 sm:h-48 flex items-center justify-center overflow-hidden"
                 style={{ background: `${cert.color}08` }}
               >
-                <div className="flex flex-col items-center gap-3">
-                  <Award size={40} strokeWidth={1} style={{ color: `${cert.color}80` }} />
-                  <span className="text-[#D7E2EA] text-xs opacity-30 uppercase tracking-widest">Click to view</span>
-                </div>
+                {cert.image ? (
+                  <>
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div
+                      className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      style={{ background: 'rgba(12,12,12,0.6)' }}
+                    >
+                      <span className="text-[#D7E2EA] text-xs uppercase tracking-widest">Click to view</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex flex-col items-center gap-3">
+                    <Award size={40} strokeWidth={1} style={{ color: `${cert.color}80` }} />
+                    <span className="text-[#D7E2EA] text-xs opacity-30 uppercase tracking-widest">Click to view</span>
+                  </div>
+                )}
               </div>
 
               <div className="p-6">
@@ -119,12 +154,21 @@ export default function CertificatesSection() {
                 <X size={16} />
               </button>
 
-              <iframe
-                src={`${active.file}#view=FitH`}
-                className="w-full"
-                style={{ height: '70vh', border: 'none' }}
-                title={active.title}
-              />
+              {active.file.toLowerCase().endsWith('.pdf') ? (
+                <iframe
+                  src={`${active.file}#view=FitH`}
+                  className="w-full"
+                  style={{ height: '70vh', border: 'none' }}
+                  title={active.title}
+                />
+              ) : (
+                <img
+                  src={active.file}
+                  alt={active.title}
+                  className="w-full object-contain"
+                  style={{ maxHeight: '70vh', background: '#000' }}
+                />
+              )}
 
               <div className="p-6 border-t" style={{ borderColor: `${active.color}20` }}>
                 <p className="text-[#D7E2EA] font-semibold mb-1">{active.title}</p>
