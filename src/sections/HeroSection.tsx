@@ -28,31 +28,32 @@ export default function HeroSection() {
       {/* Hero Heading */}
       <FadeIn delay={0.15} y={40} className="overflow-hidden w-full">
         <h1
-          className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-[10vw] sm:text-[11vw] md:text-[12vw] lg:text-[13.5vw] mt-6 sm:mt-4 md:-mt-5"
+          className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[9vw] mt-10 sm:mt-8 md:mt-6 lg:mt-4"
         >
           ever jay salango
         </h1>
       </FadeIn>
 
       {/* Video Portrait — centered absolutely with Magnet */}
-      <Magnet
-        padding={150}
-        strength={3}
-        activeTransition="transform 0.3s ease-out"
-        inactiveTransition="transform 0.6s ease-in-out"
-        className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]"
-      >
-        <FadeIn delay={0.6} y={30}>
-          <video
-            src={VIDEO_SRC}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full"
-          />
-        </FadeIn>
-      </Magnet>
+      <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]">
+        <Magnet
+          padding={150}
+          strength={3}
+          activeTransition="transform 0.3s ease-out"
+          inactiveTransition="transform 0.6s ease-in-out"
+        >
+          <FadeIn delay={0.6} y={30}>
+            <video
+              src={VIDEO_SRC}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full"
+            />
+          </FadeIn>
+        </Magnet>
+      </div>
 
       {/* Bottom bar */}
       <div className="flex justify-between items-end pb-7 sm:pb-8 md:pb-10 px-6 md:px-10 mt-auto">

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
@@ -6,46 +6,47 @@ import LiveProjectButton from '../components/LiveProjectButton';
 const FEATURED = [
   {
     num: '01',
-    category: 'Web Security',
-    name: 'Cyber Security Project',
-    desc: 'Cybersecurity awareness & vulnerability detection platform with threat analysis tools.',
-    tags: ['PHP', 'JavaScript', 'MySQL'],
-    repo: 'https://github.com/salangoeverjay/cybersecurityproject',
-    images: ['#F87171', '#EF4444', '#DC2626'],
+    category: 'Productivity',
+    name: 'KabayanSync',
+    desc: 'Knowledge base synchronization platform with a companion app and promotional website for real-time content management.',
+    tags: ['Laravel', 'PHP', 'MySQL'],
+    repo: 'https://github.com/salangoeverjay/kbsync',
+    live: 'https://hci-advertisement.vercel.app/',
+    images: ['/projects/Kabayan Sync app.jpg', '/projects/KabayanSync promotional website.jpg', '/projects/KabayanSync promotional website.jpg'],
   },
   {
     num: '02',
-    category: 'GIS / Data',
-    name: 'TerraSpec',
-    desc: 'GIS-powered terrain specification and land assessment tool with spatial data visualization.',
-    tags: ['Python', 'QGIS', 'PostgreSQL'],
-    repo: 'https://github.com/salangoeverjay/TerraSpec',
-    images: ['#34D399', '#10B981', '#059669'],
+    category: 'POS / Retail',
+    name: 'CoffeeShop',
+    desc: 'Full-featured coffee shop management & POS system with admin dashboard and inventory tracking.',
+    tags: ['PHP', 'MySQL'],
+    repo: 'https://github.com/salangoeverjay/CoffeeShop',
+    live: null,
+    images: ['/projects/Coffee Shop Admin Dashboard.png', '/projects/Coffee Shop Dashboard.jpg.png', '/projects/Coffee Shop.jpg'],
   },
   {
     num: '03',
-    category: 'Hospitality',
-    name: 'Hotel Management',
-    desc: 'Comprehensive hotel management system with reservations, billing, and staff scheduling.',
-    tags: ['Laravel', 'PHP', 'MySQL'],
-    repo: 'https://github.com/everjay08/Hotelmanagement',
-    images: ['#8B5CF6', '#7C3AED', '#6D28D9'],
+    category: 'Web Security',
+    name: 'Cyber Security Project',
+    desc: 'Cybersecurity awareness & vulnerability detection platform with threat analysis dashboards.',
+    tags: ['PHP', 'JavaScript', 'MySQL'],
+    repo: 'https://github.com/salangoeverjay/cybersecurityproject',
+    live: 'https://cybersecurityproject-production-9439.up.railway.app/login',
+    images: ['/projects/Cybersecurity loginpage.png', '/projects/Cybersecurity landingpage.png', '/projects/Cybersecurity dashboard.png'],
   },
 ];
 
 const MORE_PROJECTS = [
-  { num: '04', name: 'KBSync', category: 'Productivity', desc: 'Knowledge base synchronization platform for real-time content management across channels.', tags: ['Laravel', 'PHP', 'MySQL'], repo: 'https://github.com/salangoeverjay/kbsync', color: '#58A6FF' },
-  { num: '05', name: 'StyleSync', category: 'Fashion', desc: 'Wardrobe & style management app with outfit recommendations and social sharing.', tags: ['Laravel', 'Bootstrap'], repo: 'https://github.com/salangoeverjay/Stylesync', color: '#F472B6' },
-  { num: '06', name: 'HCI Advertisement', category: 'UI/UX', desc: 'Interactive ad platform built on HCI principles for intuitive user engagement.', tags: ['JavaScript', 'Bootstrap'], repo: 'https://github.com/salangoeverjay/HCI-Advertisement', color: '#FB923C' },
-  { num: '07', name: 'CleanupSD', category: 'Community', desc: 'Waste management & cleanup coordination platform with real-time mapping.', tags: ['Laravel', 'Tailwind CSS'], repo: 'https://github.com/salangoeverjay/Cleanupsd', color: '#34D399' },
-  { num: '08', name: 'CoffeeShop', category: 'POS / Retail', desc: 'Full-featured coffee shop management & POS system with inventory tracking.', tags: ['PHP', 'MySQL'], repo: 'https://github.com/salangoeverjay/CoffeeShop', color: '#D97706' },
-  { num: '09', name: 'Reserve Rendezvous', category: 'Reservations', desc: 'Restaurant & venue booking system with real-time availability and guest notifications.', tags: ['PHP', 'Tailwind CSS'], repo: 'https://github.com/everjay08/Reserverendezvouzs', color: '#60A5FA' },
-  { num: '10', name: 'Hotel Project', category: 'Hospitality', desc: 'Hotel booking platform with payment processing and room availability management.', tags: ['Laravel', 'Bootstrap'], repo: 'https://github.com/everjay08/hotel_project', color: '#A78BFA' },
+  { num: '04', name: 'StyleSync', category: 'Fashion', desc: 'Wardrobe & style management app with outfit recommendations and social sharing.', tags: ['Laravel', 'Bootstrap'], repo: 'https://github.com/salangoeverjay/Stylesync', color: '#F472B6' },
+  { num: '05', name: 'HCI Advertisement', category: 'UI/UX', desc: 'Interactive ad platform built on HCI principles for intuitive user engagement.', tags: ['JavaScript', 'Bootstrap'], repo: 'https://github.com/salangoeverjay/HCI-Advertisement', color: '#FB923C' },
+  { num: '06', name: 'CleanupSD', category: 'Community', desc: 'Waste management & cleanup coordination platform with real-time mapping.', tags: ['Laravel', 'Tailwind CSS'], repo: 'https://github.com/salangoeverjay/Cleanupsd', color: '#34D399' },
+  { num: '07', name: 'Reserve Rendezvous', category: 'Reservations', desc: 'Restaurant & venue booking system with real-time availability and guest notifications.', tags: ['PHP', 'Tailwind CSS'], repo: 'https://github.com/everjay08/Reserverendezvouzs', color: '#60A5FA' },
+  { num: '08', name: 'Hotel Project', category: 'Hospitality', desc: 'Hotel booking platform with payment processing and room availability management.', tags: ['Laravel', 'Bootstrap'], repo: 'https://github.com/everjay08/hotel_project', color: '#A78BFA' },
 ];
 
 const TOTAL = FEATURED.length;
 
-function FeaturedCard({ project, index }: { project: typeof FEATURED[0]; index: number }) {
+function FeaturedCard({ project, index, onLiveClick }: { project: typeof FEATURED[0]; index: number; onLiveClick: (project: typeof FEATURED[0]) => void }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: cardRef, offset: ['start end', 'end start'] });
   const targetScale = 1 - (TOTAL - 1 - index) * 0.03;
@@ -83,23 +84,38 @@ function FeaturedCard({ project, index }: { project: typeof FEATURED[0]; index: 
               </div>
             </div>
           </div>
-          <a href={project.repo} target="_blank" rel="noopener noreferrer">
-            <LiveProjectButton />
-          </a>
+          {project.live ? (
+            <a href={project.live} target="_blank" rel="noopener noreferrer">
+              <LiveProjectButton />
+            </a>
+          ) : (
+            <LiveProjectButton onClick={() => onLiveClick(project)} />
+          )}
         </div>
 
-        {/* Image grid — colored gradient placeholders */}
+        {/* Image grid — real project screenshots */}
         <div className="flex gap-3 sm:gap-4">
           <div className="flex flex-col gap-3 sm:gap-4" style={{ width: '40%' }}>
-            <div className="w-full rounded-[clamp(20px,3vw,40px)]" style={{ height: 'clamp(130px,16vw,230px)', background: `linear-gradient(135deg,${project.images[0]},${project.images[1]})`, opacity: 0.7 }} />
-            <div className="w-full rounded-[clamp(20px,3vw,40px)]" style={{ height: 'clamp(160px,22vw,340px)', background: `linear-gradient(135deg,${project.images[1]},${project.images[2]})`, opacity: 0.5 }} />
+            <img
+              src={project.images[0]}
+              alt={`${project.name} screenshot 1`}
+              className="w-full object-cover rounded-[clamp(20px,3vw,40px)]"
+              style={{ height: 'clamp(130px,16vw,230px)' }}
+            />
+            <img
+              src={project.images[1]}
+              alt={`${project.name} screenshot 2`}
+              className="w-full object-cover rounded-[clamp(20px,3vw,40px)]"
+              style={{ height: 'clamp(160px,22vw,340px)' }}
+            />
           </div>
           <div style={{ width: '60%' }}>
-            <div className="w-full rounded-[clamp(20px,3vw,40px)] flex items-center justify-center" style={{ height: 'clamp(310px,40vw,590px)', background: `linear-gradient(135deg,${project.images[0]}30,${project.images[2]}60)`, border: `1px solid ${project.images[0]}30` }}>
-              <span className="font-black text-[#D7E2EA] opacity-10 uppercase tracking-widest" style={{ fontSize: 'clamp(2rem,8vw,6rem)' }}>
-                {project.name.split(' ')[0]}
-              </span>
-            </div>
+            <img
+              src={project.images[2]}
+              alt={`${project.name} screenshot 3`}
+              className="w-full object-cover rounded-[clamp(20px,3vw,40px)]"
+              style={{ height: 'clamp(310px,40vw,590px)' }}
+            />
           </div>
         </div>
       </motion.div>
@@ -108,6 +124,8 @@ function FeaturedCard({ project, index }: { project: typeof FEATURED[0]; index: 
 }
 
 export default function ProjectsSection() {
+  const [modalProject, setModalProject] = useState<typeof FEATURED[0] | null>(null);
+
   return (
     <section
       id="projects"
@@ -125,7 +143,7 @@ export default function ProjectsSection() {
       {/* Featured sticky cards */}
       <div className="flex flex-col mb-20">
         {FEATURED.map((project, index) => (
-          <FeaturedCard key={project.num} project={project} index={index} />
+          <FeaturedCard key={project.num} project={project} index={index} onLiveClick={setModalProject} />
         ))}
       </div>
 
@@ -166,6 +184,48 @@ export default function ProjectsSection() {
           </FadeIn>
         ))}
       </div>
+
+      {/* Live demo unavailable modal */}
+      {modalProject && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-5"
+          style={{ background: 'rgba(0,0,0,0.7)' }}
+          onClick={() => setModalProject(null)}
+        >
+          <div
+            className="relative w-full max-w-md rounded-3xl border border-[#D7E2EA]/15 p-6 sm:p-8"
+            style={{ background: '#16181A' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setModalProject(null)}
+              className="absolute top-4 right-4 text-[#D7E2EA] opacity-50 hover:opacity-100 transition-opacity text-xl leading-none cursor-pointer"
+              aria-label="Close"
+            >
+              ×
+            </button>
+            <img
+              src={modalProject.images[2]}
+              alt={`${modalProject.name} preview`}
+              className="w-full h-[180px] object-cover rounded-2xl mb-5"
+            />
+            <h3 className="text-[#D7E2EA] font-semibold uppercase tracking-wide text-lg mb-2">
+              {modalProject.name}
+            </h3>
+            <p className="text-[#D7E2EA] opacity-60 text-sm leading-relaxed mb-6">
+              No live demo is hosted for this project yet — check out the source code on GitHub instead.
+            </p>
+            <a
+              href={modalProject.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-8 py-3 text-sm hover:bg-[#D7E2EA]/10 transition-colors"
+            >
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
